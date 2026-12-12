@@ -110,7 +110,7 @@ export const PRODUCTS = [
     name: "GardianAir",
     category: "Travel & Mobility",
     description:
-      "An upcoming travel mobility product for travellers who need secure airport pick-up and drop-only-reliable transfers focused on safety and punctuality.",
+      "An upcoming travel and mobility product dedicated exclusively to secure airport pick-up and drop-off for travellers, focused on safety, reliability and punctuality.",
     status: "upcoming" as const,
   },
   {

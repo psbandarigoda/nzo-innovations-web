@@ -10,7 +10,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata: Metadata = createMetadata({
   title: "Apply",
   description:
-    "Submit your job application and CV to join nZO Innovations-software engineering, platform engineering, brand, and internship roles.",
+    "Apply to nZO Innovations with your CV. Engineering, commercial, business operations and internship roles, plus the Authorized Sales Partner Programme.",
   path: "/careers/apply",
 });
 
@@ -18,9 +18,9 @@ export default function CareerApplyPage() {
   return (
     <>
       <PageHero
-        eyebrow="Careers"
+        eyebrow="Careers at nZO"
         title="Submit your application"
-        description="Apply for an open role at nZO Innovations. Upload your CV and tell us why you're a fit-this is a job application, not a business consultation."
+        description="Apply for an open role or our Authorized Sales Partner Programme. Upload your CV and tell us why you're a fit. This form is for career and partner applications, not business consultations."
       />
 
       <section className="section-padding bg-background">
@@ -31,13 +31,13 @@ export default function CareerApplyPage() {
               className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-accent"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to open roles
+              Back to all opportunities
             </Link>
 
             <div className="rounded-2xl border border-border bg-card p-8 md:p-10">
-              <h2 className="text-xl font-semibold">Job application</h2>
+              <h2 className="text-xl font-semibold">Application</h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Required fields include your contact details, selected position,
+                Required fields include your contact details, selected opportunity,
                 CV upload, and a short cover note. We&apos;ll review and respond
                 if there is a match.
               </p>

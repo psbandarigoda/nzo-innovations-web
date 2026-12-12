@@ -5,8 +5,25 @@ import {
   MAX_CV_BYTES,
   careerApplicationFieldsSchema,
 } from "@/lib/career-application-schema";
-import { CAREER_OPENINGS } from "@/lib/careers";
+import {
+  CAREER_OPENINGS,
+  getCareerCategory,
+  type CareerOpening,
+  type CareerOpeningKind,
+} from "@/lib/careers";
 import { SITE } from "@/lib/constants";
+
+const APPLICATION_TYPE_LABELS: Record<CareerOpeningKind, string> = {
+  employment: "Job",
+  internship: "Internship",
+  partnership: "Partner",
+};
+
+const EMAIL_HEADINGS: Record<CareerOpeningKind, string> = {
+  employment: "New job application",
+  internship: "New internship application",
+  partnership: "New sales partner application",
+};
 
 function escapeHtml(value: string) {
   return value
@@ -17,18 +34,30 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-function buildEmailHtml(data: {
-  name: string;
-  email: string;
-  phone: string;
-  positionTitle: string;
-  linkedin?: string;
-  portfolio?: string;
-  coverLetter: string;
-  cvFileName: string;
-}) {
+function buildSubject(position: CareerOpening, categoryTitle: string, applicantName: string) {
+  const name = applicantName.replace(/\s+/g, " ").trim();
+  return `[nZO Careers][${APPLICATION_TYPE_LABELS[position.kind]}] ${position.title} | ${name} | ${categoryTitle}`;
+}
+
+function buildEmailHtml(
+  position: CareerOpening,
+  categoryTitle: string,
+  data: {
+    name: string;
+    email: string;
+    phone: string;
+    linkedin?: string;
+    portfolio?: string;
+    coverLetter: string;
+    cvFileName: string;
+  }
+) {
   const rows: [string, string][] = [
-    ["Position", data.positionTitle],
+    ["Application type", APPLICATION_TYPE_LABELS[position.kind]],
+    ["Position", position.title],
+    ["Category", categoryTitle],
+    ["Department", position.department],
+    ["Engagement", [position.employmentType, position.level].filter(Boolean).join(" · ")],
     ["Name", data.name],
     ["Email", data.email],
     ["Phone", data.phone],
@@ -50,7 +79,7 @@ function buildEmailHtml(data: {
 
   return `
     <div style="font-family:Arial,Helvetica,sans-serif;line-height:1.5;color:#111827;max-width:640px;">
-      <h2 style="margin:0 0 8px;font-size:20px;">New job application</h2>
+      <h2 style="margin:0 0 8px;font-size:20px;">${EMAIL_HEADINGS[position.kind]}</h2>
       <p style="margin:0 0 24px;color:#6b7280;">Submitted via ${escapeHtml(SITE.name)} careers page. CV is attached.</p>
       <table style="width:100%;border-collapse:collapse;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;">
         ${tableRows}
@@ -84,8 +113,10 @@ export async function POST(request: Request) {
 
     const position = CAREER_OPENINGS.find((job) => job.id === fields.data.positionId);
     if (!position) {
-      return NextResponse.json({ error: "Please select a valid open role." }, { status: 400 });
+      return NextResponse.json({ error: "Please select a valid opportunity." }, { status: 400 });
     }
+
+    const categoryTitle = getCareerCategory(position.category)?.title ?? position.department;
 
     const cv = formData.get("cv");
     if (!(cv instanceof File) || cv.size === 0) {
@@ -126,12 +157,11 @@ export async function POST(request: Request) {
       from: fromEmail,
       to: [toEmail],
       replyTo: fields.data.email,
-      subject: `Job application: ${position.title} - ${fields.data.name}`,
-      html: buildEmailHtml({
+      subject: buildSubject(position, categoryTitle, fields.data.name),
+      html: buildEmailHtml(position, categoryTitle, {
         name: fields.data.name,
         email: fields.data.email,
         phone: fields.data.phone,
-        positionTitle: position.title,
         linkedin: fields.data.linkedin || undefined,
         portfolio: fields.data.portfolio || undefined,
         coverLetter: fields.data.coverLetter,
