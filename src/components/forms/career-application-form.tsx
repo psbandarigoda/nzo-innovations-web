@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FileUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,9 @@ import {
   type CareerApplicationFields,
   MAX_CV_BYTES,
 } from "@/lib/career-application-schema";
-import { CAREER_OPENINGS } from "@/lib/careers";
+import { CAREER_OPENINGS, getCareerOpeningsByCategory } from "@/lib/careers";
+
+const OPPORTUNITY_GROUPS = getCareerOpeningsByCategory();
 
 export function CareerApplicationForm() {
   const searchParams = useSearchParams();
@@ -31,6 +33,7 @@ export function CareerApplicationForm() {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors, isSubmitting },
     setError,
   } = useForm<CareerApplicationFields>({
@@ -41,6 +44,10 @@ export function CareerApplicationForm() {
       portfolio: "",
     },
   });
+
+  const selectedPositionId = useWatch({ control, name: "positionId" });
+  const selectedJob = CAREER_OPENINGS.find((job) => job.id === selectedPositionId);
+  const isPartnerApplication = selectedJob?.kind === "partnership";
 
   const onSubmit = async (data: CareerApplicationFields) => {
     setCvError(null);
@@ -95,8 +102,8 @@ export function CareerApplicationForm() {
       <div className="rounded-2xl border border-accent/20 bg-accent/5 p-8 text-center">
         <h3 className="text-xl font-semibold">Application received</h3>
         <p className="mt-2 text-muted-foreground">
-          Thank you for applying. Our team will review your CV and get back to
-          you if there is a fit.
+          Thank you for applying. Our team will review your application and get
+          back to you if there is a fit.
         </p>
       </div>
     );
@@ -105,18 +112,34 @@ export function CareerApplicationForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
       <div className="space-y-2">
-        <Label htmlFor="positionId">Position</Label>
+        <Label htmlFor="positionId">Applying for</Label>
         <select
           id="positionId"
           className="flex h-11 w-full rounded-lg border border-border bg-background px-4 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           {...register("positionId")}
         >
-          {CAREER_OPENINGS.map((job) => (
-            <option key={job.id} value={job.id}>
-              {job.title} · {job.type}
-            </option>
+          {OPPORTUNITY_GROUPS.map((group) => (
+            <optgroup key={group.id} label={group.title}>
+              {group.openings.map((job) => (
+                <option key={job.id} value={job.id}>
+                  {job.title} · {job.employmentType}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </select>
+        {selectedJob && (
+          <p className="text-xs text-muted-foreground">
+            {selectedJob.department} · {selectedJob.location}
+          </p>
+        )}
+        {isPartnerApplication && (
+          <p className="rounded-lg border border-accent/20 bg-accent/5 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+            The Authorized Sales Partner Programme is an independent,
+            commission-based partnership, not a salaried employment position.
+            Terms are defined in an individual Sales Partner Agreement.
+          </p>
+        )}
         {errors.positionId && (
           <p className="text-xs text-red-500">{errors.positionId.message}</p>
         )}
@@ -218,7 +241,11 @@ export function CareerApplicationForm() {
         <Label htmlFor="coverLetter">Why are you a fit?</Label>
         <Textarea
           id="coverLetter"
-          placeholder="Briefly introduce yourself, relevant experience, and why this role at nZO interests you..."
+          placeholder={
+            isPartnerApplication
+              ? "Briefly introduce yourself, your business network, any sales experience, and why you'd like to become an nZO sales partner..."
+              : "Briefly introduce yourself, relevant experience, and why this role at nZO interests you..."
+          }
           rows={5}
           {...register("coverLetter")}
         />
