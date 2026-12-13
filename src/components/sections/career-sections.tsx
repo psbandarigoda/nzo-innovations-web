@@ -30,7 +30,7 @@ export function CareerOverviewSection() {
           <SectionHeader
             eyebrow="Open Opportunities"
             title="Find where you fit"
-            description="Explore roles across engineering, commercial growth and business operations, or join our independent sales partner network."
+            description="Explore roles across engineering, commercial growth, customer success and operations, or join our independent sales partner network."
             align="left"
           />
         </FadeIn>

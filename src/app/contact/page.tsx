@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Mail, MapPin, Phone, Share2, Globe } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
-import { ContactForm } from "@/components/forms/contact-form";
+import { ContactForm, ContactFormFallback } from "@/components/forms/contact-form";
 import { FadeIn } from "@/components/motion/fade-in";
 import { SITE } from "@/lib/constants";
 import { createMetadata } from "@/lib/seo";
@@ -9,7 +10,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata: Metadata = createMetadata({
   title: "Contact",
   description:
-    "Book a technology consulting consultation with nZO Innovations. Visit us at 46 Lighthouse St, Galle.",
+    "Book a technology consultation or start a partnership conversation with nZO Innovations. Visit us at 46 Lighthouse St, Galle.",
   path: "/contact",
   keywords: ["Technology Consulting Sri Lanka", "Business Technology Consultant"],
 });
@@ -99,13 +100,9 @@ export default function ContactPage() {
 
             <FadeIn delay={0.1} className="lg:col-span-3">
               <div className="rounded-2xl border border-border bg-card p-8 md:p-10">
-                <h2 className="text-xl font-semibold">Book a Consultation</h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Tell us about your business and technology goals. We&apos;ll respond within one business day.
-                </p>
-                <div className="mt-8">
+                <Suspense fallback={<ContactFormFallback />}>
                   <ContactForm />
-                </div>
+                </Suspense>
               </div>
             </FadeIn>
           </div>

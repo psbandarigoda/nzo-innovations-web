@@ -13,13 +13,13 @@ export const CAREER_CATEGORIES = [
   },
   {
     id: "operations",
-    title: "Business Operations",
+    title: "Customer Success & Operations",
     description:
       "Keep customers successful and the business running with accuracy, care and integrity.",
   },
   {
     id: "partners",
-    title: "Partner Opportunities",
+    title: "Independent Partner Opportunities",
     description:
       "Independent, commission-based partnerships for people who connect businesses with nZO. These are not salaried employment positions.",
   },

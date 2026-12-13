@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, motion } from "framer-motion";
+import { useInView, useReducedMotion, motion } from "framer-motion";
 
 type CounterProps = {
   value: number;
@@ -10,37 +10,38 @@ type CounterProps = {
   className?: string;
 };
 
+/** Renders the final value on the server and counts up from zero once scrolled into view. */
 export function Counter({ value, suffix = "", duration = 2, className }: CounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const [count, setCount] = useState(0);
+  // Must not trigger later than the AnimatedNumber fade-in, or the final value flashes before the count starts.
+  const isInView = useInView(ref, { once: true });
+  const prefersReducedMotion = useReducedMotion();
+  const [count, setCount] = useState(value);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || prefersReducedMotion) return;
 
-    let start = 0;
-    const end = value;
     const startTime = performance.now();
     const durationMs = duration * 1000;
+    let frame = 0;
 
     const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / durationMs, 1);
+      const progress = Math.min((currentTime - startTime) / durationMs, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.floor(start + (end - start) * eased);
-      setCount(current);
+      setCount(Math.floor(value * eased));
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        frame = requestAnimationFrame(animate);
       }
     };
 
-    requestAnimationFrame(animate);
-  }, [isInView, value, duration]);
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [isInView, prefersReducedMotion, value, duration]);
 
   return (
     <span ref={ref} className={className}>
-      {count}
+      {prefersReducedMotion ? value : count}
       {suffix}
     </span>
   );
