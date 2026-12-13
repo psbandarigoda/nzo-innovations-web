@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { contactSchema } from "@/lib/contact-schema";
+import { INQUIRY_TYPE_CONTENT, contactSchema } from "@/lib/contact-schema";
 import { SITE } from "@/lib/constants";
 
 function escapeHtml(value: string) {
@@ -13,6 +13,8 @@ function escapeHtml(value: string) {
 }
 
 function buildEmailHtml(data: {
+  heading: string;
+  inquiryLabel: string;
   name: string;
   email: string;
   company: string;
@@ -20,6 +22,7 @@ function buildEmailHtml(data: {
   message: string;
 }) {
   const rows = [
+    ["Inquiry type", data.inquiryLabel],
     ["Name", data.name],
     ["Email", data.email],
     ["Company", data.company],
@@ -39,7 +42,7 @@ function buildEmailHtml(data: {
 
   return `
     <div style="font-family:Arial,Helvetica,sans-serif;line-height:1.5;color:#111827;max-width:640px;">
-      <h2 style="margin:0 0 8px;font-size:20px;">New consultation request</h2>
+      <h2 style="margin:0 0 8px;font-size:20px;">${escapeHtml(data.heading)}</h2>
       <p style="margin:0 0 24px;color:#6b7280;">Submitted via ${escapeHtml(SITE.name)} contact form.</p>
       <table style="width:100%;border-collapse:collapse;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;">
         ${tableRows}
@@ -74,14 +77,19 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data;
+    const inquiry = INQUIRY_TYPE_CONTENT[data.inquiryType ?? "consultation"];
     const resend = new Resend(apiKey);
 
     const { error } = await resend.emails.send({
       from: fromEmail,
       to: [toEmail],
       replyTo: data.email,
-      subject: `Consultation request from ${data.name} (${data.company})`,
-      html: buildEmailHtml(data),
+      subject: `${inquiry.emailSubject} from ${data.name} (${data.company})`,
+      html: buildEmailHtml({
+        ...data,
+        heading: inquiry.emailHeading,
+        inquiryLabel: inquiry.label,
+      }),
     });
 
     if (error) {

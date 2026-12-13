@@ -10,6 +10,7 @@ import {
   BRAND_ARCHITECTURE,
 } from "@/lib/constants";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/motion/fade-in";
+import { NVentureLabHighlight } from "@/components/sections/nventurelab-sections";
 import { SectionHeader } from "@/components/sections/page-hero";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -140,19 +141,23 @@ export function VenturesPreviewSection() {
             <SectionHeader
               eyebrow="Products & Ventures"
               title="Building companies, not just features"
-              description="Portfolio companies and incubating products across entertainment, travel, mobility, healthcare, and education."
+              description="Our latest product, nVentureLab, alongside portfolio companies and incubating products across entertainment, travel, mobility, healthcare, and education."
               align="left"
             />
             <Button asChild variant="secondary">
               <Link href="/products">
-                View all
+                View Products & Ventures
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </div>
         </FadeIn>
 
-        <StaggerContainer className="mt-12 grid gap-6 lg:grid-cols-2">
+        <FadeIn className="mt-12">
+          <NVentureLabHighlight />
+        </FadeIn>
+
+        <StaggerContainer className="mt-6 grid gap-6 lg:grid-cols-3">
           {VENTURES.map((venture) => (
             <StaggerItem key={venture.id}>
               <Card className="h-full border-accent/25">
@@ -197,20 +202,12 @@ export function IndustriesStripSection() {
     <section className="section-padding border-y border-border bg-surface">
       <div className="container-nzo">
         <FadeIn>
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeader
-              eyebrow="Industries"
-              title="Sector experience that informs every engagement"
-              description="Advisory work and venture building across industries where technology creates durable advantage."
-              align="left"
-            />
-            <Button asChild variant="secondary">
-              <Link href="/industries">
-                View industries
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
+          <SectionHeader
+            eyebrow="Industries"
+            title="Sector experience that informs every engagement"
+            description="Advisory work and venture building across industries where technology creates durable advantage."
+            align="left"
+          />
         </FadeIn>
 
         <StaggerContainer className="mt-10 flex flex-wrap gap-3">

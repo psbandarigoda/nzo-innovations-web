@@ -6,6 +6,7 @@ import {
   BRAND_ARCHITECTURE,
 } from "@/lib/constants";
 import { PageHero, CTASection, SectionHeader } from "@/components/sections/page-hero";
+import { NVentureLabFeature } from "@/components/sections/nventurelab-sections";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/motion/fade-in";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,9 +15,11 @@ import { createMetadata } from "@/lib/seo";
 export const metadata: Metadata = createMetadata({
   title: "Products & Ventures",
   description:
-    "nZO Innovations builds and incubates digital products and ventures-including Entertain Passport (Pvt) Ltd-and upcoming products GardianAir, MyDriver, CareHelp, and nZO Academy.",
+    "Discover nVentureLab, the revenue-based digital business platform by nZO Innovations, alongside Entertain Passport (Pvt) Ltd and upcoming products GardianAir, MyDriver, CareHelp and nZO Academy.",
   path: "/products",
   keywords: [
+    "nVentureLab",
+    "Digital Business Platform",
     "Technology Venture Builder",
     "Product Incubation Sri Lanka",
     "Digital Product Development",
@@ -32,7 +35,9 @@ export default function ProductsPage() {
         description="nZO incubates digital products under our platform and supports the strongest ones toward independent company structures-retaining strategic ownership and partnership flexibility."
       />
 
-      <section className="section-padding bg-background">
+      <NVentureLabFeature />
+
+      <section className="section-padding bg-surface">
         <div className="container-nzo space-y-8">
           <FadeIn>
             <SectionHeader
@@ -57,7 +62,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-surface">
+      <section id="portfolio" className="section-padding bg-background">
         <div className="container-nzo space-y-10">
           <FadeIn>
             <SectionHeader
@@ -91,7 +96,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-surface">
         <div className="container-nzo space-y-10">
           <FadeIn>
             <SectionHeader
@@ -125,7 +130,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-surface">
+      <section className="section-padding bg-background">
         <div className="container-nzo space-y-10">
           <FadeIn>
             <SectionHeader

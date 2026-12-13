@@ -13,6 +13,7 @@ import {
   VenturesPreviewSection,
   IndustriesStripSection,
 } from "@/components/sections/venture-sections";
+import { PartnershipsPreviewSection } from "@/components/sections/partnership-sections";
 import { CTASection } from "@/components/sections/page-hero";
 
 export default function HomePage() {
@@ -27,6 +28,7 @@ export default function HomePage() {
       <VentureLifecycleSection />
       <VenturesPreviewSection />
       <IndustriesStripSection />
+      <PartnershipsPreviewSection />
       <WhyNzoSection />
       <ApproachPreview />
       <CTASection />

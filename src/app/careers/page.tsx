@@ -13,7 +13,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata: Metadata = createMetadata({
   title: "Careers",
   description:
-    "Careers at nZO Innovations. Explore engineering, commercial, business operations and internship opportunities, plus our independent Authorized Sales Partner Programme.",
+    "Careers at nZO Innovations. Explore engineering, commercial, customer success, operations and internship opportunities, plus our independent Authorized Sales Partner Programme.",
   path: "/careers",
 });
 
@@ -44,7 +44,7 @@ export default function CareersPage() {
       <PageHero
         eyebrow="Careers at nZO"
         title="Build technology. Create opportunities. Make an impact."
-        description="Join a technology consulting and venture-building company. Explore roles across engineering, commercial growth and business operations, or join our independent sales partner network."
+        description="Join a technology consulting and venture-building company. Explore roles across engineering, commercial growth, customer success and operations, or join our independent sales partner network."
       />
 
       <CareerOverviewSection />

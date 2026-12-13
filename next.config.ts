@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
+  async redirects() {
+    return [{ source: "/industries", destination: "/services", permanent: true }];
+  },
 };
 
 export default nextConfig;

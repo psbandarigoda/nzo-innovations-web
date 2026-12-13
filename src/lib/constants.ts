@@ -1,3 +1,7 @@
+import { NVENTURELAB } from "./nventurelab";
+import { PARTNERSHIP_PROGRAMS } from "./partnerships";
+import { TEAM_DEPARTMENTS } from "./team";
+
 export const SITE = {
   name: "nZO Innovations (Pvt) Ltd",
   shortName: "nZO Innovations",
@@ -24,17 +28,42 @@ export const LOGO_MARK = {
   export2x: { width: 72, height: 72 },
 } as const;
 
-export const NAV_ITEMS = [
+export type NavLink = { label: string; href: string; badge?: string };
+export type NavItem = NavLink & { children?: readonly NavLink[] };
+
+export const NAV_ITEMS: readonly NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Industries", href: "/industries" },
   { label: "Our Approach", href: "/approach" },
-  { label: "Products & Ventures", href: "/products" },
+  {
+    label: "Products & Ventures",
+    href: "/products",
+    children: [
+      { label: NVENTURELAB.name, href: `/products#${NVENTURELAB.id}`, badge: "Featured" },
+      { label: "Existing Products & Ventures", href: "/products#portfolio" },
+    ],
+  },
+  {
+    label: "Our Team",
+    href: "/team",
+    children: TEAM_DEPARTMENTS.map((department) => ({
+      label: department.title,
+      href: `/team#${department.id}`,
+    })),
+  },
+  {
+    label: "Partnerships",
+    href: "/partnerships",
+    children: PARTNERSHIP_PROGRAMS.map((program) => ({
+      label: program.title,
+      href: `/partnerships#${program.id}`,
+    })),
+  },
   { label: "Insights", href: "/insights" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
-] as const;
+];
 
 export const TRUST_PILLARS = [
   { title: "Business-first thinking", description: "Every recommendation starts with your business goals, not technology trends.", icon: "Target" },
@@ -181,11 +210,12 @@ export const INSIGHTS = [
   { slug: "from-product-to-company-venture-building", title: "From Product to Company: How Technology Ventures Should Mature", excerpt: "Incubation is not a logo exercise-it is the disciplined path from validated product to an organization that can operate independently.", category: "Business Strategy", date: "2026-03-20", readTime: "8 min read" },
 ] as const;
 
+/** Company statistics shown on the homepage and About page; update values here only. */
 export const STATS = [
   { label: "Years of Experience", value: 5, suffix: "+" },
-  { label: "Industries Served", value: 9, suffix: "" },
-  { label: "Enterprise Clients", value: 5, suffix: "+" },
-  { label: "Strategic Engagements", value: 10, suffix: "+" },
+  { label: "Industries Served", value: 5, suffix: "+" },
+  { label: "Enterprise Clients", value: 2, suffix: "+" },
+  { label: "Strategic Engagements", value: 7, suffix: "+" },
 ] as const;
 
 export const SEO_KEYWORDS = [

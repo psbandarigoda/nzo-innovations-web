@@ -10,7 +10,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata: Metadata = createMetadata({
   title: "Apply",
   description:
-    "Apply to nZO Innovations with your CV. Engineering, commercial, business operations and internship roles, plus the Authorized Sales Partner Programme.",
+    "Apply to nZO Innovations with your CV. Engineering, commercial, customer success, operations and internship roles, plus the Authorized Sales Partner Programme.",
   path: "/careers/apply",
 });
 
